@@ -1,12 +1,10 @@
 # LjungBox
 
-An Elixir implementation of the **Ljung-Box test** for autocorrelation in time
-series residuals.
+An Elixir implementation of the **Ljung-Box test** for autocorrelation in time series residuals.
 
 ## Overview
 
-The Ljung-Box test checks whether the residuals of a time series model (or any
-sequence of values) are independently distributed — i.e., whether they exhibit
+The Ljung-Box test checks whether the residuals of a time series model (or any sequence of values) are independently distributed — i.e., whether they exhibit
 no autocorrelation up to a chosen number of lags.
 
 **Null hypothesis H₀**: The data are independently distributed (white noise).  
@@ -24,12 +22,9 @@ $$Q = n(n+2)\sum_{k=1}^{h}\frac{\hat{\rho}_k^2}{n-k}$$
 | $h$ | Number of lags tested |
 | $\hat{\rho}_k$ | Sample autocorrelation at lag $k$ |
 
-Under H₀, $Q$ follows a **chi-squared distribution with $h$ degrees of
-freedom**. When testing ARMA(p, q) residuals, use $h - p - q$ degrees of
-freedom instead and adjust the lags count accordingly.
+Under H₀, $Q$ follows a **chi-squared distribution with $h$ degrees of freedom**. When testing ARMA(p, q) residuals, use $h - p - q$ degrees of freedom instead and adjust the lags count accordingly.
 
-The p-value is computed using the regularised lower incomplete gamma function
-(Lanczos + Lentz continued-fraction method, pure Elixir, no FFI).
+The p-value is computed using the regularised lower incomplete gamma function (Lanczos + Lentz continued-fraction method, pure Elixir, no FFI).
 
 ## Interpretation of results
 
@@ -39,12 +34,10 @@ The p-value is computed using the regularised lower incomplete gamma function
 | ≥ 0.05  | **Fail to reject H₀** — series is consistent with white noise |
 
 **Practical tips:**
-- For ARIMA residuals the conventional lag choices are $h = \lfloor\ln n\rfloor$
-  or $h = 10$ (for non-seasonal data).
+- For ARIMA residuals the conventional lag choices are $h = \lfloor\ln n\rfloor$ or $h = 10$ (for non-seasonal data).
 - Use a higher lag count to detect slowly-decaying autocorrelation patterns.
 - The test has low power for very short series (n < 30); interpret with caution.
-- A series with structural breaks or heteroscedasticity can produce misleading
-  results; combine with other diagnostics when in doubt.
+- A series with structural breaks or heteroscedasticity can produce misleading results; combine with other diagnostics when in doubt.
 
 ## Installation
 
@@ -106,9 +99,5 @@ LjungBox.autocorrelations([1, 2, 3, 4, 5, 6], 4)
 
 ## References
 
-- Ljung, G. M. & Box, G. E. P. (1978). *On a measure of lack of fit in time
-  series models.* Biometrika, 65(2), 297–303.
-- Box, G. E. P. & Pierce, D. A. (1970). *Distribution of residual
-  autocorrelations in autoregressive-integrated moving average time series
-  models.* Journal of the American Statistical Association, 65(332), 1509–1526.
-
+- Ljung, G. M. & Box, G. E. P. (1978). *On a measure of lack of fit in time series models.* Biometrika, 65(2), 297–303.
+- Box, G. E. P. & Pierce, D. A. (1970). *Distribution of residual autocorrelations in autoregressive-integrated moving average time series models.* Journal of the American Statistical Association, 65(332), 1509–1526.
